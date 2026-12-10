@@ -1,14 +1,20 @@
 package br.com.institutofigaro.backend.db_figaro.models;
 
+import java.util.List;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
 @Entity
-@Table (name="usuario")
+@Table (name="Usuario")
 public class Usuario {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -18,20 +24,34 @@ public class Usuario {
     @Column (name = "nome")
     private String nome;
 
-    @Column (name = "descricao")
-    private String descricao;
+    @Column (name = "email")
+    private String email;
 
-    @Column (name = "vagas")
-    private Integer vagas;
+    @Column (name = "senha")
+    private String senha;
+
+    @ManyToMany
+    @JoinTable (
+        name = "usuario_workshop",
+        joinColumns = @JoinColumn (name = "usuario_id"),
+        inverseJoinColumns = @JoinColumn (name = "workshop_id")
+    )
+    private List<Workshop> workshops;
+
+    @ManyToOne 
+    @JoinColumn (name = "adm_id")
+    private Adm adm;
 
     public Usuario() {
     }
 
-    public Usuario(Integer id, String nome, String descricao, Integer vagas) {
+    public Usuario(Integer id, String nome, String email, String senha, List<Workshop> workshops, Adm adm) {
         this.id = id;
         this.nome = nome;
-        this.descricao = descricao;
-        this.vagas = vagas;
+        this.email = email;
+        this.senha = senha;
+        this.workshops = workshops;
+        this.adm = adm;
     }
 
     public Integer getId() {
@@ -50,21 +70,35 @@ public class Usuario {
         this.nome = nome;
     }
 
-    public String getDescricao() {
-        return descricao;
+    public String getEmail() {
+        return email;
     }
 
-    public void setDescricao(String descricao) {
-        this.descricao = descricao;
+    public void setEmail(String email) {
+        this.email = email;
     }
 
-    public Integer getVagas() {
-        return vagas;
+    public String getSenha() {
+        return senha;
     }
 
-    public void setVagas(Integer vagas) {
-        this.vagas = vagas;
+    public void setSenha(String senha) {
+        this.senha = senha;
     }
 
-    
+    public List<Workshop> getWorkshops() {
+        return workshops;
+    }
+
+    public void setWorkshops(List<Workshop> workshops) {
+        this.workshops = workshops;
+    }
+
+    public Adm getAdm() {
+        return adm;
+    }
+
+    public void setAdm(Adm adm) {
+        this.adm = adm;
+    }
 }
